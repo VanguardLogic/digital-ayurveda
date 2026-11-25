@@ -26,9 +26,17 @@ Hosted under our organization **VanguardLogic** ([@VanguardLogic](https://github
 
 ## 🚀 Quickstart
 
+Requires **Python 3.9+**.
+
 ```bash
 git clone https://github.com/VanguardLogic/digital-ayurveda.git
 cd digital-ayurveda
+python -m venv venv
+# Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# macOS / Linux: source venv/bin/activate
+
+pip install -r requirements.txt
 python app.py
 ```
 Open `http://localhost:5000` in your web browser.
