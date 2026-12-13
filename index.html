@@ -1,35 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Digital Ayurveda — Ancient Wisdom, Modern Well-being. Holistically manage your mind, sleep, and aura.">
-    <title>Digital Ayurveda — Ancient Wisdom, Modern Well-being</title>
+    <meta name="description" content="Digital Ayurveda — Daily Ayurvedic wellness, breathwork, and mood reflection tracker.">
+    <title>Digital Ayurveda — Wellness &amp; Soma Practice</title>
 
     <link rel="icon" type="image/svg+xml" href="static/assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="static/css/style.css">
 </head>
-
 <body>
-
-    <!-- ═══════════════════ HEADER ═══════════════════ -->
     <header id="site-header">
         <nav>
             <a href="#home" class="nav-brand">
-                <div class="nav-logo-icon">
-                    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-                        <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2.5"/>
-                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                <span class="nav-logo-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
                     </svg>
-                </div>
+                </span>
                 <span>Digital Ayurveda</span>
             </a>
 
-            <ul class="nav-links">
+            <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                </svg>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#aura">My Aura</a></li>
                 <li><a href="#soma">Soma Zone</a></li>
                 <li><a href="#about">About</a></li>
@@ -37,203 +39,218 @@
         </nav>
     </header>
 
-    <!-- ═══════════════════ TOAST ═══════════════════ -->
-    <div id="toast">Log updated successfully!</div>
+    <div id="toast" role="status" aria-live="polite">Log updated</div>
 
     <main>
-
-        <!-- ═══════════════════ IMMERSIVE HERO SECTION ═══════════════════ -->
         <section id="home" class="hero-section">
-            <div class="hero-backdrop-text" data-parallax="-0.05">AYURVEDA</div>
-            
-            <!-- Dynamic Floating Particles -->
-            <div class="hero-particles" id="heroParticles"></div>
-            <div class="hero-aurora-glow"></div>
-            
             <div class="hero-grid">
-                <div class="hero-content" data-parallax="0.02">
-                    <div class="badge-tag">🌿 Ancient Wisdom · Modern Immersion</div>
-                    <h1 class="hero-title">Harmonize Mind, Body &amp; <span class="gradient-text">Inner Spirit</span></h1>
-                    <p class="hero-subtitle">Step into a interactive sanctuary of personalized Ayurvedic wellness, smart mood tracking, and AI-driven daily rituals crafted to restore your natural equilibrium.</p>
+                <div class="hero-content">
+                    <span class="section-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                        <span>Ayurvedic daily wellness</span>
+                    </span>
+                    <h1 class="hero-title">Harmonize mind, body, and daily rhythm</h1>
+                    <p class="hero-subtitle">Track sleep, hydration, mood, and 4-7-8 breathwork in one quiet workspace grounded in Ayurvedic routine.</p>
                     <div class="hero-cta-group">
-                        <a href="#aura" class="btn-solid">My Aura Dashboard</a>
-                        <a href="#soma" class="btn-ghost">Explore Soma Zone</a>
+                        <a href="#aura" class="btn-solid">Open Aura dashboard</a>
+                        <a href="#soma" class="btn-ghost">Explore Soma zone</a>
                     </div>
                 </div>
 
-                <div class="hero-visual" id="heroVisual">
-                    <div class="hero-card-layer-3d">
-                        <div class="orb-container">
-                            <div class="orb-ring orb-ring-1"></div>
-                            <div class="orb-ring orb-ring-2"></div>
-                            <div class="orb-core"></div>
-                            <div class="orb-light-spot"></div>
+                <div class="hero-visual">
+                    <div class="lunar-preview-card">
+                        <div class="lunar-crest" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
                         </div>
-
-                        <div class="shloka-card glass-panel floating-depth-element">
+                        <div class="shloka-card">
                             <blockquote>"दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्। नमः सोमम्॥"</blockquote>
-                            <span>— Reflection on "Soma" (Lunar Calm)</span>
+                            <span>Reflection on Soma — restorative lunar calm</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════════════ 1. MY AURA DASHBOARD ═══════════════════ -->
         <section id="aura" class="section">
             <div class="section-header">
-                <h2 class="section-title gradient-text">My Aura Dashboard</h2>
-                <p class="section-subtitle">Track your daily health parameters and watch your well-being score bloom.</p>
+                <h2 class="section-title">My Aura dashboard</h2>
+                <p class="section-subtitle">Log daily sleep, hydration, movement, and mood to monitor your 7-day wellness baseline.</p>
             </div>
 
             <div class="dashboard-grid">
-                <div class="wellness-score-card glass-panel">
-                    <div class="badge-tag">📊 Current Wellness</div>
-                    
+                <div class="wellness-score-card surface-card">
+                    <span class="section-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+                        </svg>
+                        <span>Current wellness</span>
+                    </span>
+
                     <div class="score-ring-wrapper">
                         <svg class="score-svg" viewBox="0 0 140 140">
                             <circle class="score-track" cx="70" cy="70" r="60"/>
                             <circle class="score-progress" id="scoreProgress" cx="70" cy="70" r="60"/>
                         </svg>
-                        <div class="score-number">
-                            <span id="scoreVal">82</span>
+                        <div class="score-number tabular-nums">
+                            <span id="scoreVal">86</span>
                             <small>/100</small>
                         </div>
                     </div>
 
-                    <div style="color: var(--text-primary); font-weight: 500;" id="scoreStatus">Your aura is in harmony today!</div>
-                    
-                    <div style="width: 100%; height: 220px; margin-top: 1rem;">
+                    <div class="score-status" id="scoreStatus">Balanced energy and restful baseline</div>
+
+                    <div class="chart-box">
                         <canvas id="wellnessChart"></canvas>
                     </div>
                 </div>
 
-                <form class="journal-form glass-panel" id="wellnessForm">
-                    <div class="badge-tag">📝 Daily Reflection</div>
-                    
+                <form class="journal-form surface-card" id="wellnessForm">
+                    <span class="section-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
+                        </svg>
+                        <span>Daily reflection</span>
+                    </span>
+
                     <div class="form-group">
-                        <label for="mood_level">Mood &amp; Energy Level (<span id="moodValLabel">5</span>/10)</label>
+                        <label for="mood_level">Mood &amp; energy (<span id="moodValLabel" class="tabular-nums">5</span>/10)</label>
                         <input type="range" min="1" max="10" value="5" class="form-control" id="mood_level">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="sleep_hours">Sleep (Hours)</label>
+                            <label for="sleep_hours">Sleep (hours)</label>
                             <input type="number" step="0.5" value="7.5" class="form-control" id="sleep_hours">
                         </div>
                         <div class="form-group">
-                            <label for="water_intake">Water (Liters)</label>
+                            <label for="water_intake">Water (liters)</label>
                             <input type="number" step="0.1" value="2.5" class="form-control" id="water_intake">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="exercise_time">Exercise (Minutes)</label>
+                            <label for="exercise_time">Movement (minutes)</label>
                             <input type="number" value="30" class="form-control" id="exercise_time">
                         </div>
                         <div class="form-group">
-                            <label for="screen_time">Screen Time (Hours)</label>
+                            <label for="screen_time">Screen time (hours)</label>
                             <input type="number" step="0.5" value="5" class="form-control" id="screen_time">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="notes">Personal Reflection</label>
-                        <textarea rows="3" class="form-control" id="notes" placeholder="How did you feel today? Any notable thoughts or feelings..."></textarea>
+                        <label for="notes">Journal note</label>
+                        <textarea rows="3" class="form-control" id="notes" placeholder="Observations on energy, sleep, or focus"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-solid" style="width: 100%; margin-top: 0.5rem;">Log Daily Wellness</button>
+                    <button type="submit" class="btn-solid" style="width: 100%;">Log daily wellness</button>
                 </form>
             </div>
         </section>
 
-        <!-- ═══════════════════ 2. SOMA ZONE ═══════════════════ -->
         <section id="soma" class="section">
             <div class="section-header">
-                <h2 class="section-title gradient-text">The Soma Zone</h2>
-                <p class="section-subtitle">Discover cooling lunar energies and holistic practices for restorative peace and mental clarity.</p>
+                <h2 class="section-title">The Soma zone</h2>
+                <p class="section-subtitle">Time-of-day routines and guided 4-7-8 breathwork for mental clarity.</p>
             </div>
 
-            <!-- AI Wellness Suggestions Box -->
-            <div class="glass-panel" style="padding: 2.5rem; margin-bottom: 3rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="soma-panel surface-card">
+                <div class="soma-panel-header">
                     <div>
-                        <div class="badge-tag">🤖 AI Wellness Suggestions</div>
-                        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--text-primary); margin-top: 0.5rem;" id="aiTitle">Evening Serenity: Moon Mode</h3>
+                        <span class="section-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                            <span>Daily routine guidance</span>
+                        </span>
+                        <h3 class="soma-panel-title" id="aiTitle">Evening Serenity</h3>
                     </div>
-                    <div style="display: flex; gap: 0.5rem;" id="periodTabs">
-                        <button class="btn-ghost period-tab" data-period="morning" style="padding: 0.4rem 1rem; font-size: 0.75rem;">🌅 Morning</button>
-                        <button class="btn-ghost period-tab" data-period="day" style="padding: 0.4rem 1rem; font-size: 0.75rem;">☀️ Day</button>
-                        <button class="btn-solid period-tab active" data-period="evening" style="padding: 0.4rem 1rem; font-size: 0.75rem;">🌙 Evening</button>
+                    <div class="period-tabs" id="periodTabs">
+                        <button type="button" class="btn-ghost period-tab" data-period="morning">Morning</button>
+                        <button type="button" class="btn-ghost period-tab" data-period="day">Day</button>
+                        <button type="button" class="btn-solid period-tab active" data-period="evening">Evening</button>
                     </div>
                 </div>
-                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;" id="aiMessage">Tailored routines best suited for your current aura &amp; mood...</p>
-                <div class="features-grid" id="aiActivitiesGrid">
-                    <!-- Populated dynamically via script.js -->
-                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;" id="aiMessage">Wind down nervous system load ahead of sleep.</p>
+                <div class="features-grid" id="aiActivitiesGrid"></div>
             </div>
 
             <div class="features-grid">
-                <div class="feature-card glass-panel">
-                    <div class="feature-icon">🌙</div>
-                    <h3>Soma Meditation</h3>
-                    <p>Guided breathwork and lunar soundscapes designed to calm the nervous system and prepare you for deep sleep.</p>
+                <div class="feature-card surface-card">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </div>
+                    <h3>Soma meditation</h3>
+                    <p>Evening breathwork cadences designed to settle the nervous system before sleep.</p>
                 </div>
-                <div class="feature-card glass-panel">
-                    <div class="feature-icon">🌸</div>
-                    <h3>Aura Tracking</h3>
-                    <p>Monitor your daily emotional, physical, and mental states to build sustainable, positive lifestyle routines.</p>
+                <div class="feature-card surface-card">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+                        </svg>
+                    </div>
+                    <h3>Baseline tracking</h3>
+                    <p>Local-first tracking of sleep, water intake, movement, and mood over 7 days.</p>
                 </div>
-                <div class="feature-card glass-panel">
-                    <div class="feature-icon">🌿</div>
-                    <h3>Ayurvedic AI Insights</h3>
-                    <p>Get daily tailored recommendations based on your unique bio-energy and stress patterns.</p>
+                <div class="feature-card surface-card">
+                    <div class="feature-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <h3>Seasonal habits</h3>
+                    <p>Morning, daytime, and evening ritual suggestions adapted to your current check-in.</p>
                 </div>
             </div>
 
             <div class="interactive-zone">
-                <div class="breathing-box glass-panel">
-                    <div class="badge-tag">🧘 Pranayama Tool</div>
-                    <h3>4-7-8 Relaxing Breath</h3>
-                    
+                <div class="breathing-box surface-card">
+                    <span class="section-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>
+                        </svg>
+                        <span>Pranayama cadence</span>
+                    </span>
+                    <h3>4-7-8 relaxing breath</h3>
+
                     <div class="breath-orb-wrap" id="breathOrbWrap">
                         <div class="breath-orb-inner"></div>
                     </div>
 
-                    <div class="breath-phase-text" id="breathPhase">Press Start to Begin</div>
-                    <div class="breath-timer" id="breathTimer">04</div>
+                    <div class="breath-phase-text" id="breathPhase">Press start to begin</div>
+                    <div class="breath-timer tabular-nums" id="breathTimer">04</div>
 
-                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                        <button class="btn-solid" id="startBreathBtn">Start Practice</button>
-                        <button class="btn-ghost" id="stopBreathBtn" style="display: none;">Pause</button>
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <button type="button" class="btn-solid" id="startBreathBtn">Start practice</button>
+                        <button type="button" class="btn-ghost" id="stopBreathBtn" style="display: none;">Pause</button>
                     </div>
                 </div>
 
-                <div class="glass-panel" style="padding: 3rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;">
-                    <div class="badge-tag">✨ Daily Inspiration</div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--accent-emerald);">"Shivoham. I am pure Consciousness and Bliss."</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Ayurveda views health not merely as the absence of disease, but as a state of vibrant spiritual and emotional well-being.</p>
+                <div class="inspiration-card surface-card">
+                    <span class="section-label">Daily reflection</span>
+                    <h3 class="inspiration-quote">"Shivoham. I am pure consciousness and calm."</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Ayurveda treats health not only as the absence of illness, but as steady equilibrium across sleep, breath, and attention.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════════════ 3. ABOUT ═══════════════════ -->
         <section id="about" class="section">
-            <div class="glass-panel" style="padding: 4rem; text-align: center; max-width: 900px; margin: 0 auto;">
-                <h2 class="section-title gradient-text" style="margin-bottom: 1.5rem;">Our Mission</h2>
-                <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
-                    Digital Ayurveda bridges the gap between ancient healing wisdom and modern digital convenience. We aim to empower individuals everywhere to take control of their health through mindful habits, self-awareness, and natural balance.
-                </p>
-                <div class="badge-tag" style="margin: 0 auto;">✨ Built with Care &amp; Ancient Wisdom</div>
+            <div class="about-card surface-card">
+                <h2 class="section-title">About Digital Ayurveda</h2>
+                <p>Digital Ayurveda pairs classical Ayurvedic daily routines with local browser persistence so users can log habits, run guided 4-7-8 breathwork, and review weekly wellness scores without external database setup.</p>
             </div>
         </section>
-
     </main>
 
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="static/js/script.js"></script>
 </body>
-
 </html>

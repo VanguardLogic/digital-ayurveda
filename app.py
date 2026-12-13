@@ -58,46 +58,46 @@ def get_ai_suggestions():
             mood_message = "Maintain your gentle rhythm throughout the day."
 
         extra_pool = [
-            {'name': 'Chanting a Mantra',       'duration': '5 min',  'icon': '🕉️', 'benefit': 'Spiritual focus'},
-            {'name': 'Oil Pulling Ritual',      'duration': '10 min', 'icon': '💧', 'benefit': 'Oral & body cleanse'},
-            {'name': 'Soothing Raga Listening', 'duration': '20 min', 'icon': '🎶', 'benefit': 'Calms Vata dosha'},
-            {'name': 'Gratitude Journaling',     'duration': '5 min',  'icon': '🏆', 'benefit': 'Resilience & joy'},
-            {'name': 'Cold Water Face Splash',   'duration': '2 min',  'icon': '🌊', 'benefit': 'Awakens senses'},
-            {'name': 'Sunset Mindful Walk',     'duration': '15 min', 'icon': '🚶', 'benefit': 'Grounds energy'},
+            {'name': 'Mantra Chanting',         'duration': '5 min',  'icon': 'sun',        'benefit': 'Steadies attention'},
+            {'name': 'Oil Pulling Ritual',      'duration': '10 min', 'icon': 'droplets',   'benefit': 'Morning oral cleanse'},
+            {'name': 'Soothing Raga Listening', 'duration': '20 min', 'icon': 'moon',       'benefit': 'Calms Vata dosha'},
+            {'name': 'Gratitude Journaling',    'duration': '5 min',  'icon': 'activity',   'benefit': 'Reflective clarity'},
+            {'name': 'Cold Water Face Splash',  'duration': '2 min',  'icon': 'droplets',   'benefit': 'Refreshes alertness'},
+            {'name': 'Sunset Mindful Walk',     'duration': '15 min', 'icon': 'footprints', 'benefit': 'Grounds evening energy'},
         ]
         extras = random.sample(extra_pool, 2)
 
         suggestions_map = {
             'morning': {
                 'title': 'Morning Ritual',
-                'icon': '🌅',
+                'icon': 'sun',
                 'message': f'Start your day with vital energy. Your aura is {mood_status}',
                 'activities': [
-                    {'name': 'Surya Namaskar',       'duration': '10 min', 'icon': '🧘',   'benefit': 'Energizes body'},
-                    {'name': 'Pranayama Breathwork', 'duration': '5 min',  'icon': '💨',   'benefit': 'Clears mental fog'},
-                    {'name': 'Herbal Infusion Tea',   'duration': '5 min',  'icon': '🍵',   'benefit': 'Hydrates & detoxes'},
+                    {'name': 'Surya Namaskar',       'duration': '10 min', 'icon': 'sun',    'benefit': 'Mobilizes joints'},
+                    {'name': 'Pranayama Breathwork', 'duration': '5 min',  'icon': 'wind',   'benefit': 'Clears mental fog'},
+                    {'name': 'Herbal Infusion Tea',  'duration': '5 min',  'icon': 'coffee', 'benefit': 'Hydrates gently'},
                     *extras
                 ]
             },
             'day': {
                 'title': 'Daytime Balance',
-                'icon': '☀️',
-                'message': f'Sustain harmony through your working hours. Your balance is {mood_status}',
+                'icon': 'sun',
+                'message': f'Sustain harmony through working hours. Your balance is {mood_status}',
                 'activities': [
-                    {'name': 'Mindful Eye Rest',       'duration': '5 min',  'icon': '👁️', 'benefit': 'Reduces screen fatigue'},
-                    {'name': 'Post-Meal Short Walk',   'duration': '10 min', 'icon': '🚶', 'benefit': 'Aids digestion'},
-                    {'name': 'Positive Affirmation',   'duration': '2 min',  'icon': '✨', 'benefit': 'Boosts confidence'},
+                    {'name': 'Mindful Eye Rest',     'duration': '5 min',  'icon': 'eye',        'benefit': 'Reduces screen fatigue'},
+                    {'name': 'Post-Meal Short Walk', 'duration': '10 min', 'icon': 'footprints', 'benefit': 'Aids digestion'},
+                    {'name': 'Hydration Pause',      'duration': '2 min',  'icon': 'droplets',   'benefit': 'Resets focus'},
                     *extras
                 ]
             },
             'evening': {
-                'title': 'Evening Serenity: Moon Mode',
-                'icon': '🌙',
+                'title': 'Evening Serenity',
+                'icon': 'moon',
                 'message': f'{mood_message} Your current aura is {mood_status}',
                 'activities': [
-                    {'name': 'Gentle Asana Stretch',   'duration': '15 min', 'icon': '🧘‍♀️', 'benefit': 'Releases tension'},
-                    {'name': 'Digital Sunset',         'duration': '60 min', 'icon': '📱', 'benefit': 'Prepares for sleep'},
-                    {'name': '4-7-8 Sleep Breath',     'duration': '10 min', 'icon': '😴', 'benefit': 'Deep rest'},
+                    {'name': 'Gentle Asana Stretch', 'duration': '15 min', 'icon': 'activity', 'benefit': 'Releases tension'},
+                    {'name': 'Digital Sunset',       'duration': '60 min', 'icon': 'moon',     'benefit': 'Prepares for sleep'},
+                    {'name': '4-7-8 Sleep Breath',   'duration': '10 min', 'icon': 'wind',     'benefit': 'Supports deep rest'},
                     *extras
                 ]
             }
