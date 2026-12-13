@@ -1,9 +1,9 @@
-/* Digital Ayurveda — Client Dashboard, Breathwork & Local Ritual Engine */
+/* Digital Ayurveda | Story Mode Navigation, Breathwork & Local Aura Engine */
 
 const CLIENT_SUGGESTIONS = {
   morning: {
-    title: 'Morning Ritual',
-    message: 'Begin the day with gentle movement and hydration.',
+    title: 'Morning Awakening | Pratah',
+    message: 'Begin before screens with hydration, spinal mobility, and steady nasal breathing.',
     activities: [
       { name: 'Surya Namaskar', duration: '10 min', benefit: 'Mobilizes joints and circulation', icon: 'sun' },
       { name: 'Pranayama Breathwork', duration: '5 min', benefit: 'Clears morning sluggishness', icon: 'wind' },
@@ -11,8 +11,8 @@ const CLIENT_SUGGESTIONS = {
     ],
   },
   day: {
-    title: 'Daytime Balance',
-    message: 'Maintain focus and reduce screen fatigue between work blocks.',
+    title: 'Midday Clarity | Madhyahna',
+    message: 'Protect visual attention and posture across sustained work blocks.',
     activities: [
       { name: 'Mindful Eye Rest', duration: '5 min', benefit: 'Eases digital eye strain', icon: 'eye' },
       { name: 'Post-Meal Short Walk', duration: '10 min', benefit: 'Supports steady afternoon energy', icon: 'footprints' },
@@ -20,12 +20,12 @@ const CLIENT_SUGGESTIONS = {
     ],
   },
   evening: {
-    title: 'Evening Serenity',
-    message: 'Wind down nervous system load ahead of sleep.',
+    title: 'Evening Serenity | Sayam',
+    message: 'Shift out of sympathetic drive with cooling lunar pacing before sleep.',
     activities: [
       { name: 'Gentle Asana Stretch', duration: '15 min', benefit: 'Releases neck and shoulder tension', icon: 'activity' },
-      { name: 'Digital Sunset', duration: '60 min', benefit: 'Reduces blue-light stimulation', icon: 'moon' },
-      { name: '4-7-8 Sleep Breath', duration: '10 min', benefit: 'Lowers heart rate before bed', icon: 'wind' },
+      { name: 'Digital Sunset', duration: '60 min', benefit: 'Reduces evening light stimulation', icon: 'moon' },
+      { name: '4-7-8 Sleep Breath', duration: '10 min', benefit: 'Slows heart rate before rest', icon: 'wind' },
     ],
   },
 };
@@ -46,7 +46,7 @@ function renderLucideIcon(name) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile nav toggle
+  // Mobile hamburger navigation
   const mobileToggle = document.getElementById('mobileNavToggle');
   const navLinks = document.getElementById('navLinks');
   if (mobileToggle && navLinks) {
@@ -58,15 +58,77 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Story Mode chapter navigation & scroll tracking
+  const chapters = Array.from(document.querySelectorAll('.story-chapter'));
+  const progressFill = document.getElementById('storyProgressFill');
+  const chapterPill = document.getElementById('storyChapterPill');
+  const prevBtn = document.getElementById('prevChapterBtn');
+  const nextBtn = document.getElementById('nextChapterBtn');
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+  let activeIndex = 0;
+
+  function updateStoryChrome(idx) {
+    activeIndex = Math.max(0, Math.min(chapters.length - 1, idx));
+    const current = chapters[activeIndex];
+    if (!current) return;
+
+    const label = current.dataset.chapterLabel || `Chapter ${activeIndex}`;
+    const pct = ((activeIndex + 1) / chapters.length) * 100;
+
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (chapterPill) chapterPill.textContent = label;
+    if (prevBtn) prevBtn.disabled = activeIndex === 0;
+    if (nextBtn) nextBtn.disabled = activeIndex === chapters.length - 1;
+
+    navAnchors.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${current.id}`);
+    });
+  }
+
+  function jumpToChapter(idx) {
+    const clamped = Math.max(0, Math.min(chapters.length - 1, idx));
+    chapters[clamped]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateStoryChrome(clamped);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => jumpToChapter(activeIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => jumpToChapter(activeIndex + 1));
+  }
+
+  document.querySelectorAll('[data-jump-chapter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetIdx = parseInt(btn.getAttribute('data-jump-chapter'), 10);
+      if (!Number.isNaN(targetIdx)) jumpToChapter(targetIdx);
+    });
+  });
+
+  if ('IntersectionObserver' in window && chapters.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = chapters.indexOf(entry.target);
+            if (idx !== -1) updateStoryChrome(idx);
+          }
+        });
+      },
+      { threshold: 0.45 },
+    );
+    chapters.forEach((ch) => observer.observe(ch));
+  }
+
+  updateStoryChrome(0);
+
   // Toast
   const toast = document.getElementById('toast');
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('visible');
-    setTimeout(() => {
-      toast.classList.remove('visible');
-    }, 3200);
+    setTimeout(() => toast.classList.remove('visible'), 3200);
   }
 
   // Mood Range Label
@@ -81,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Wellness Suggestions (uses Flask API if available, otherwise local dataset)
+  // Chapter I | Soma Routine Suggestions
   const periodTabs = document.querySelectorAll('.period-tab');
   const aiTitle = document.getElementById('aiTitle');
   const aiMessage = document.getElementById('aiMessage');
@@ -94,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       aiGrid.innerHTML = sug.activities
         .map(
           (act) => `
-          <div class="feature-card surface-card">
+          <div class="feature-card">
             <div class="feature-icon">${renderLucideIcon(act.icon)}</div>
             <h3>${act.name}</h3>
             <div class="activity-duration tabular-nums">${act.duration}</div>
@@ -118,8 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {
       // Static GitHub Pages fallback
     }
-    const fallback = CLIENT_SUGGESTIONS[period] || CLIENT_SUGGESTIONS.evening;
-    renderSuggestions(fallback);
+    renderSuggestions(CLIENT_SUGGESTIONS[period] || CLIENT_SUGGESTIONS.evening);
   }
 
   periodTabs.forEach((tab) => {
@@ -137,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchAISuggestions('evening', 5);
 
-  // 4-7-8 Breathing Exercise
+  // Chapter III | 4-7-8 Breathing Exercise
   const breathOrbWrap = document.getElementById('breathOrbWrap');
   const breathPhase = document.getElementById('breathPhase');
   const breathTimer = document.getElementById('breathTimer');
@@ -194,10 +255,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // LocalStorage Wellness Score & Chart
+  // Chapter II | LocalStorage Aura Score & Chart
   const scoreProgress = document.getElementById('scoreProgress');
   const scoreVal = document.getElementById('scoreVal');
   const scoreStatus = document.getElementById('scoreStatus');
+  const epilogueScore = document.getElementById('epilogueScore');
   let chartInstance = null;
 
   function getHistory() {
@@ -227,6 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setScoreUI(score) {
     const clamped = Math.min(100, Math.max(0, score));
     if (scoreVal) scoreVal.textContent = clamped;
+    if (epilogueScore) epilogueScore.textContent = `${clamped}/100`;
 
     if (scoreProgress) {
       const offset = 377 - (377 * clamped) / 100;
@@ -236,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scoreStatus) {
       if (clamped >= 80) scoreStatus.textContent = 'Balanced energy and restful baseline';
       else if (clamped >= 60) scoreStatus.textContent = 'Steady baseline with room for recovery';
-      else scoreStatus.textContent = 'Low recovery score — prioritize rest and hydration';
+      else scoreStatus.textContent = 'Low recovery score | prioritize rest and hydration';
     }
   }
 
@@ -278,12 +341,12 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           scales: {
             x: {
-              ticks: { color: '#7d7e85', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+              ticks: { color: '#7c7e87', font: { family: 'JetBrains Mono, monospace', size: 11 } },
               grid: { display: false },
             },
             y: {
-              ticks: { color: '#7d7e85', font: { family: 'JetBrains Mono, monospace', size: 11 } },
-              grid: { color: 'rgba(243, 241, 236, 0.06)' },
+              ticks: { color: '#7c7e87', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+              grid: { color: 'rgba(242, 239, 233, 0.06)' },
               min: 40,
               max: 100,
             },

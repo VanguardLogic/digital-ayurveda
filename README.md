@@ -43,9 +43,10 @@ In [`static/js/script.js`](static/js/script.js), logging a daily reflection comp
 
 ## Features
 
+- **Story Mode Flow**: Five interactive editorial chapters (`00 Prologue`, `01 Soma`, `02 Aura`, `03 Breath`, `04 Source`) pairing Sanskrit shlokas with live wellness controls and progress tracking.
 - **Aura Dashboard**: SVG progress ring, 7-day Chart.js line graph, and daily check-in form for mood, sleep, water intake, movement, and screen time.
 - **Soma Zone**: Morning, daytime, and evening Ayurvedic ritual cards synchronized with your mood slider.
-- **4-7-8 Breathwork Guide**: Interactive inhale (4s) — hold (7s) — exhale (8s) timer with visual cadence ring.
+- **4-7-8 Breathwork Guide**: Interactive inhale (4s), hold (7s), exhale (8s) timer with visual cadence ring.
 
 ---
 

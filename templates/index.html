@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Digital Ayurveda — Daily Ayurvedic wellness, breathwork, and mood reflection tracker.">
-    <title>Digital Ayurveda — Wellness &amp; Soma Practice</title>
+    <meta name="description" content="Digital Ayurveda | Story-mode interactive guide to Ayurvedic rhythm, breathwork, and daily aura reflection.">
+    <title>Digital Ayurveda | Story Mode Wellness Experience</title>
 
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/images/favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +14,11 @@
 </head>
 <body>
     <header id="site-header">
+        <div class="story-progress-track">
+            <div class="story-progress-fill" id="storyProgressFill"></div>
+        </div>
         <nav>
-            <a href="#home" class="nav-brand">
+            <a href="#prologue" class="nav-brand">
                 <span class="nav-logo-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
@@ -25,71 +28,106 @@
                 <span>Digital Ayurveda</span>
             </a>
 
-            <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
-                </svg>
-            </button>
-
             <ul class="nav-links" id="navLinks">
-                <li><a href="#aura">My Aura</a></li>
-                <li><a href="#soma">Soma Zone</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#prologue">00 Prologue</a></li>
+                <li><a href="#chapter-soma">01 Soma</a></li>
+                <li><a href="#chapter-aura">02 Aura</a></li>
+                <li><a href="#chapter-breath">03 Breath</a></li>
+                <li><a href="#chapter-source">04 Source</a></li>
             </ul>
+
+            <div class="nav-controls">
+                <span class="story-chapter-pill" id="storyChapterPill">00 | Prologue</span>
+                <button type="button" class="story-step-btn" id="prevChapterBtn" aria-label="Previous chapter">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button type="button" class="story-step-btn" id="nextChapterBtn" aria-label="Next chapter">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+                <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle chapter menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
         </nav>
     </header>
 
     <div id="toast" role="status" aria-live="polite">Log updated</div>
 
     <main>
-        <section id="home" class="hero-section">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <span class="section-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <section id="prologue" class="story-chapter" data-chapter-label="00 | Prologue">
+            <div class="chapter-grid">
+                <div>
+                    <div class="chapter-eyebrow">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                         </svg>
-                        <span>Ayurvedic daily wellness</span>
-                    </span>
-                    <h1 class="hero-title">Harmonize mind, body, and daily rhythm</h1>
-                    <p class="hero-subtitle">Track sleep, hydration, mood, and 4-7-8 breathwork in one quiet workspace grounded in Ayurvedic routine.</p>
-                    <div class="hero-cta-group">
-                        <a href="#aura" class="btn-solid">Open Aura dashboard</a>
-                        <a href="#soma" class="btn-ghost">Explore Soma zone</a>
+                        <span>PROLOGUE | ANCIENT RHYTHM</span>
+                    </div>
+                    <h1 class="chapter-title">An interactive story of rest, breath, and daily balance</h1>
+                    <p class="chapter-lead">Ayurveda treats well-being not as disconnected metrics, but as a daily arc from morning clarity to lunar stillness. Step through four interactive chapters to align your routine.</p>
+                    <div class="chapter-actions">
+                        <button type="button" class="btn-solid" data-jump-chapter="1">Begin Chapter 01</button>
+                        <button type="button" class="btn-ghost" data-jump-chapter="2">Open Aura Tracker</button>
                     </div>
                 </div>
 
-                <div class="hero-visual">
-                    <div class="lunar-preview-card">
-                        <div class="lunar-crest" aria-hidden="true">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <div class="shloka-panel">
+                    <div class="lunar-dial">
+                        <span class="lunar-dial-badge">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                             </svg>
-                        </div>
-                        <div class="shloka-card">
-                            <blockquote>"दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्। नमः सोमम्॥"</blockquote>
-                            <span>Reflection on Soma — restorative lunar calm</span>
-                        </div>
+                            <span>SOMA | LUNAR CALM</span>
+                        </span>
+                        <span class="shloka-source">Verse 01</span>
                     </div>
+                    <blockquote class="shloka-sanskrit">"दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्। नमामि शशिनं सोमं शम्भोर्मुकुटभूषणम्॥"</blockquote>
+                    <p class="shloka-meaning">Cool as frost and conch shell, born from the ocean of milk. Soma represents the restorative stillness that settles an overstimulated mind.</p>
                 </div>
             </div>
         </section>
 
-        <section id="aura" class="section">
-            <div class="section-header">
-                <h2 class="section-title">My Aura dashboard</h2>
-                <p class="section-subtitle">Log daily sleep, hydration, movement, and mood to monitor your 7-day wellness baseline.</p>
+        <section id="chapter-soma" class="story-chapter" data-chapter-label="01 | Soma Rhythm">
+            <div class="chapter-eyebrow">CHAPTER 01 | DINACHARYA</div>
+            <h2 class="chapter-title">Follow the rhythm of the clock</h2>
+            <p class="chapter-lead" style="margin-bottom: 28px;">In Ayurvedic practice, the same activity carries a different effect at dawn, noon, and dusk. Switch across phases of the day to inspect the recommended rituals.</p>
+
+            <div class="soma-panel surface-card">
+                <div class="soma-panel-header">
+                    <div>
+                        <h3 class="soma-panel-title" id="aiTitle">Evening Serenity | Sayam</h3>
+                    </div>
+                    <div class="period-tabs" id="periodTabs">
+                        <button type="button" class="btn-ghost period-tab" data-period="morning">Morning</button>
+                        <button type="button" class="btn-ghost period-tab" data-period="day">Day</button>
+                        <button type="button" class="btn-solid period-tab active" data-period="evening">Evening</button>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;" id="aiMessage">Shift out of sympathetic drive with cooling lunar pacing before sleep.</p>
+                <div class="features-grid" id="aiActivitiesGrid"></div>
             </div>
+
+            <div class="chapter-footer-nav">
+                <button type="button" class="btn-ghost" data-jump-chapter="0">Back to Prologue</button>
+                <button type="button" class="btn-solid" data-jump-chapter="2">Continue to Chapter 02</button>
+            </div>
+        </section>
+
+        <section id="chapter-aura" class="story-chapter" data-chapter-label="02 | My Aura">
+            <div class="chapter-eyebrow">CHAPTER 02 | PUSHPA &amp; DAILY PRACTICE</div>
+            <h2 class="chapter-title">What you repeat becomes your fragrance</h2>
+            <p class="chapter-lead">
+                "यथा पुष्पं न पात्येत वासितं हि समन्ततः" | Just as a blossom perfumes its surroundings quietly, steady sleep, hydration, and movement build resilience across the week.
+            </p>
 
             <div class="dashboard-grid">
                 <div class="wellness-score-card surface-card">
-                    <span class="section-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-                        </svg>
-                        <span>Current wellness</span>
-                    </span>
-
                     <div class="score-ring-wrapper">
                         <svg class="score-svg" viewBox="0 0 140 140">
                             <circle class="score-track" cx="70" cy="70" r="60"/>
@@ -109,13 +147,6 @@
                 </div>
 
                 <form class="journal-form surface-card" id="wellnessForm">
-                    <span class="section-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
-                        </svg>
-                        <span>Daily reflection</span>
-                    </span>
-
                     <div class="form-group">
                         <label for="mood_level">Mood &amp; energy (<span id="moodValLabel" class="tabular-nums">5</span>/10)</label>
                         <input type="range" min="1" max="10" value="5" class="form-control" id="mood_level">
@@ -144,108 +175,77 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="notes">Journal note</label>
+                        <label for="notes">Daily reflection</label>
                         <textarea rows="3" class="form-control" id="notes" placeholder="Observations on energy, sleep, or focus"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-solid" style="width: 100%;">Log daily wellness</button>
+                    <button type="submit" class="btn-solid" style="width: 100%;">Update Aura Score</button>
                 </form>
+            </div>
+
+            <div class="chapter-footer-nav">
+                <button type="button" class="btn-ghost" data-jump-chapter="1">Back to Chapter 01</button>
+                <button type="button" class="btn-solid" data-jump-chapter="3">Continue to Chapter 03</button>
             </div>
         </section>
 
-        <section id="soma" class="section">
-            <div class="section-header">
-                <h2 class="section-title">The Soma zone</h2>
-                <p class="section-subtitle">Time-of-day routines and guided 4-7-8 breathwork for mental clarity.</p>
-            </div>
+        <section id="chapter-breath" class="story-chapter" data-chapter-label="03 | 4-7-8 Breath">
+            <div class="chapter-grid">
+                <div>
+                    <div class="chapter-eyebrow">CHAPTER 03 | PRANAYAMA &amp; NIDRA</div>
+                    <h2 class="chapter-title">Quiet the nervous system in nineteen seconds</h2>
+                    <p class="chapter-lead">Before sleep or between demanding tasks, lengthening the exhalation signals safety to the autonomic nervous system. Run one guided 4-7-8 cadence cycle here.</p>
+                </div>
 
-            <div class="soma-panel surface-card">
-                <div class="soma-panel-header">
-                    <div>
-                        <span class="section-label">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-                            </svg>
-                            <span>Daily routine guidance</span>
-                        </span>
-                        <h3 class="soma-panel-title" id="aiTitle">Evening Serenity</h3>
-                    </div>
-                    <div class="period-tabs" id="periodTabs">
-                        <button type="button" class="btn-ghost period-tab" data-period="morning">Morning</button>
-                        <button type="button" class="btn-ghost period-tab" data-period="day">Day</button>
-                        <button type="button" class="btn-solid period-tab active" data-period="evening">Evening</button>
-                    </div>
-                </div>
-                <p style="color: var(--text-secondary); margin-bottom: 20px;" id="aiMessage">Wind down nervous system load ahead of sleep.</p>
-                <div class="features-grid" id="aiActivitiesGrid"></div>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card surface-card">
-                    <div class="feature-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                        </svg>
-                    </div>
-                    <h3>Soma meditation</h3>
-                    <p>Evening breathwork cadences designed to settle the nervous system before sleep.</p>
-                </div>
-                <div class="feature-card surface-card">
-                    <div class="feature-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-                        </svg>
-                    </div>
-                    <h3>Baseline tracking</h3>
-                    <p>Local-first tracking of sleep, water intake, movement, and mood over 7 days.</p>
-                </div>
-                <div class="feature-card surface-card">
-                    <div class="feature-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                        </svg>
-                    </div>
-                    <h3>Seasonal habits</h3>
-                    <p>Morning, daytime, and evening ritual suggestions adapted to your current check-in.</p>
-                </div>
-            </div>
-
-            <div class="interactive-zone">
                 <div class="breathing-box surface-card">
-                    <span class="section-label">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>
-                        </svg>
-                        <span>Pranayama cadence</span>
-                    </span>
-                    <h3>4-7-8 relaxing breath</h3>
-
                     <div class="breath-orb-wrap" id="breathOrbWrap">
                         <div class="breath-orb-inner"></div>
                     </div>
-
                     <div class="breath-phase-text" id="breathPhase">Press start to begin</div>
                     <div class="breath-timer tabular-nums" id="breathTimer">04</div>
-
                     <div style="display: flex; gap: 12px; margin-top: 8px;">
                         <button type="button" class="btn-solid" id="startBreathBtn">Start practice</button>
                         <button type="button" class="btn-ghost" id="stopBreathBtn" style="display: none;">Pause</button>
                     </div>
                 </div>
+            </div>
 
-                <div class="inspiration-card surface-card">
-                    <span class="section-label">Daily reflection</span>
-                    <h3 class="inspiration-quote">"Shivoham. I am pure consciousness and calm."</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Ayurveda treats health not only as the absence of illness, but as steady equilibrium across sleep, breath, and attention.</p>
-                </div>
+            <div class="chapter-footer-nav">
+                <button type="button" class="btn-ghost" data-jump-chapter="2">Back to Chapter 02</button>
+                <button type="button" class="btn-solid" data-jump-chapter="4">Continue to Chapter 04</button>
             </div>
         </section>
 
-        <section id="about" class="section">
-            <div class="about-card surface-card">
-                <h2 class="section-title">About Digital Ayurveda</h2>
-                <p>Digital Ayurveda pairs classical Ayurvedic daily routines with local browser persistence so users can log habits, run guided 4-7-8 breathwork, and review weekly wellness scores without external database setup.</p>
+        <section id="chapter-source" class="story-chapter" data-chapter-label="04 | The Source">
+            <div class="chapter-eyebrow">CHAPTER 04 | MULAM &amp; SYNTHESIS</div>
+            <h2 class="chapter-title">One interconnected system</h2>
+            <div class="shloka-panel" style="margin-top: 12px;">
+                <blockquote class="shloka-sanskrit">"परात्मानमेकं जगद्बीजमाद्यं निरीहं निराकारमोंकारवेद्यम्।"</blockquote>
+                <p class="shloka-meaning">Health in Ayurveda is never isolated to a single metric. Mind, body, and daily attention move together from one root.</p>
+                <span class="shloka-source">Current session Aura baseline: <strong id="epilogueScore" class="tabular-nums" style="color: var(--accent);">86/100</strong></span>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card surface-card">
+                    <span class="shloka-source">01 | MANAS</span>
+                    <h3>Attention &amp; Mood</h3>
+                    <p>Check in before reacting to stress, pairing reflection with breath pacing.</p>
+                </div>
+                <div class="pillar-card surface-card">
+                    <span class="shloka-source">02 | SHARIRA</span>
+                    <h3>Sleep &amp; Hydration</h3>
+                    <p>Anchor recovery around consistent sleep duration, water intake, and movement.</p>
+                </div>
+                <div class="pillar-card surface-card">
+                    <span class="shloka-source">03 | ORIGIN</span>
+                    <h3>NSUT Hackathon</h3>
+                    <p>Created by Kuber Bassi &amp; Smarth Sharma under VanguardLogic with local-first browser storage.</p>
+                </div>
+            </div>
+
+            <div class="chapter-footer-nav">
+                <button type="button" class="btn-ghost" data-jump-chapter="3">Back to Chapter 03</button>
+                <button type="button" class="btn-solid" data-jump-chapter="0">Return to Prologue</button>
             </div>
         </section>
     </main>
